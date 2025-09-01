@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { Colors } from '../styles/colors';
 import BuyerChatDetailScreen from './BuyerChatDetailScreen';
+import AIChatConversationScreen from './AIChatConversationScreen';
 
 const { width } = Dimensions.get('window');
 
@@ -22,6 +23,10 @@ export default function ChatScreen({ onTabPress }) {
   const handleBuyerPress = (buyerName) => {
     setSelectedBuyer(buyerName);
     setCurrentView('buyerChat');
+  };
+
+  const handleAIChatPress = () => {
+    setCurrentView('aiChat');
   };
 
   const handleBackToMain = () => {
@@ -38,6 +43,14 @@ export default function ChatScreen({ onTabPress }) {
     return (
       <BuyerChatDetailScreen 
         buyerName={selectedBuyer}
+        onBack={handleBackToMain}
+      />
+    );
+  }
+
+  if (currentView === 'aiChat') {
+    return (
+      <AIChatConversationScreen 
         onBack={handleBackToMain}
       />
     );
@@ -68,14 +81,14 @@ export default function ChatScreen({ onTabPress }) {
           </View>
           
           <View style={styles.aiChatCard}>
-            <View style={styles.chatItem}>
+            <TouchableOpacity style={styles.chatItem} onPress={handleAIChatPress}>
               <Image 
                 source={require('../../assets/robo.png')} 
                 style={styles.chatAvatar}
               />
               <View style={styles.chatContent}>
-                <Text style={styles.chatName}>Sarthi</Text>
-                <Text style={styles.chatMessage}>Hi How Is Farming Going</Text>
+                <Text style={styles.chatName}>AgriBot</Text>
+                <Text style={styles.chatMessage}>Ask me about crop diseases, fertilizers, or farming tips!</Text>
               </View>
               <TouchableOpacity style={styles.callButton} onPress={handleCallPress}>
                 <Image 
@@ -84,7 +97,7 @@ export default function ChatScreen({ onTabPress }) {
                 />
                 <Text style={styles.callText}>Call</Text>
               </TouchableOpacity>
-            </View>
+            </TouchableOpacity>
           </View>
         </View>
 

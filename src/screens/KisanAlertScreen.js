@@ -12,6 +12,7 @@ import {
   Alert 
 } from 'react-native';
 import { Colors } from '../styles/colors';
+import CropDropdown from '../components/CropDropdown';
 
 const { width } = Dimensions.get('window');
 
@@ -25,18 +26,8 @@ export default function KisanAlertScreen({ onTabPress }) {
 
   const cropOptions = ['Wheat', 'Rice', 'Corn', 'Cotton', 'Sugarcane'];
 
-  const handleCropSelect = () => {
-    Alert.alert(
-      "Select Crop",
-      "Choose your crop:",
-      [
-        ...cropOptions.map(crop => ({
-          text: crop,
-          onPress: () => setSelectedCrop(crop)
-        })),
-        { text: "Cancel", style: "cancel" }
-      ]
-    );
+  const handleCropSelect = (crop) => {
+    setSelectedCrop(crop);
   };
 
   const handleListCrop = () => {
@@ -126,10 +117,11 @@ export default function KisanAlertScreen({ onTabPress }) {
         {/* Select Crop Section */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Select Crop</Text>
-          <TouchableOpacity style={styles.dropdown} onPress={handleCropSelect}>
-            <Text style={styles.dropdownText}>{selectedCrop}</Text>
-            <Text style={styles.dropdownArrow}>▼</Text>
-          </TouchableOpacity>
+          <CropDropdown
+            selectedCrop={selectedCrop}
+            onCropSelect={handleCropSelect}
+            placeholder="Select Crop"
+          />
         </View>
 
         {/* Quantity and Price Section */}

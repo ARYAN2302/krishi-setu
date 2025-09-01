@@ -11,6 +11,7 @@ import {
   Alert 
 } from 'react-native';
 import { Colors } from '../styles/colors';
+import CropDropdown from '../components/CropDropdown';
 
 const { width } = Dimensions.get('window');
 
@@ -27,21 +28,9 @@ export default function MandiLinkScreen({ onTabPress }) {
 
   const cropOptions = ['Wheat', 'Rice', 'Corn', 'Cotton', 'Sugarcane'];
 
-  const handleCropSelect = () => {
-    Alert.alert(
-      "Select Crop",
-      "Choose your crop to see current market prices:",
-      [
-        ...cropOptions.map(crop => ({
-          text: crop,
-          onPress: () => {
-            setSelectedCrop(crop);
-            setShowMandiDetails(false); // Hide details when new crop is selected
-          }
-        })),
-        { text: "Cancel", style: "cancel" }
-      ]
-    );
+  const handleCropSelect = (crop) => {
+    setSelectedCrop(crop);
+    setShowMandiDetails(false); // Hide details when new crop is selected
   };
 
   const handleShowMandi = () => {
@@ -106,10 +95,11 @@ export default function MandiLinkScreen({ onTabPress }) {
             </View>
             <View style={styles.cropTitleSection}>
               <Text style={styles.selectCropTitle}>Select Crop</Text>
-              <TouchableOpacity style={styles.cropDropdown} onPress={handleCropSelect}>
-                <Text style={styles.dropdownText}>{selectedCrop}</Text>
-                <Text style={styles.dropdownArrow}>▼</Text>
-              </TouchableOpacity>
+              <CropDropdown
+                selectedCrop={selectedCrop}
+                onCropSelect={handleCropSelect}
+                placeholder="Select Crop"
+              />
             </View>
           </View>
           
